@@ -1,0 +1,7 @@
+node_modules/
+test/out/
+docs/
+.DS_Store
+.wrangler/
+*.bak
+.env*

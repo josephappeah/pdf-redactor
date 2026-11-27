@@ -1,0 +1,21 @@
+{
+  "name": "redact-web",
+  "version": "1.0.0",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "serve": "cd site && python3 -m http.server 8765"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-or-later",
+  "description": "",
+  "dependencies": {
+    "mupdf": "^1.28.6"
+  },
+  "type": "module",
+  "private": true
+}

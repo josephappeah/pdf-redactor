@@ -1,0 +1,7 @@
+name = "redact-web"
+pages_build_output_dir = "site"
+compatibility_date = "2024-09-23"
+
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "redactor_events"
