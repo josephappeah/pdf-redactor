@@ -5,15 +5,14 @@
 (function () {
   var KEY = "theme";
   var root = document.documentElement;
-  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function saved() {
     try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : null; }
     catch (e) { return null; }
   }
-  function current() { return saved() || (media && media.matches ? "dark" : "light"); }
+  function current() { return saved() || "light"; }
 
-  // Only set data-theme when the user has chosen; otherwise CSS follows prefers-color-scheme.
+  // Light is the default whatever the system setting; data-theme is set only when the user has chosen.
   var initial = saved();
   if (initial) root.setAttribute("data-theme", initial);
 
@@ -33,7 +32,6 @@
       try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked: choice lasts this page only */ }
       sync(btn);
     });
-    if (media && media.addEventListener) media.addEventListener("change", function () { sync(btn); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
